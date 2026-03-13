@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dhanush Kumar S M | EEE Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e10;
+      --surface: #17171a;
+      --border: #2a2a30;
+      --accent: #f7c26a;
+      --accent2: #e8824a;
+      --text: #e8e8ec;
+      --muted: #7a7a85;
+      --card: #1c1c21;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(14,14,16,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2.5rem 4rem;
+      max-width: 920px; margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(247,194,106,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(247,194,106,0.3);
+      border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500;
+      padding: 0.3rem 1rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #1a1200; }
+    .btn-primary:hover { background: #e8b355; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { max-width: 920px; margin: 0 auto; padding: 5rem 2.5rem; }
+    .section-label {
+      font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      margin-bottom: 0.5rem;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 2.5rem; font-size: 0.95rem; }
+    .section-divider { width: 100%; height: 1px; background: var(--border); margin: 0 2.5rem; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 3rem; margin-top: 2.5rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-facts { display: flex; flex-direction: column; gap: 0.85rem; }
+    .fact-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.9rem 1.2rem;
+    }
+    .fact-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+    .fact-value { font-weight: 500; font-size: 0.92rem; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
+    .exp-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem 1.75rem;
+      border-left: 3px solid var(--accent);
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-left-color: var(--accent2); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .exp-company { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+    .exp-date {
+      font-size: 0.78rem; color: var(--accent);
+      background: rgba(247,194,106,0.1);
+      border: 1px solid rgba(247,194,106,0.2);
+      border-radius: 100px; padding: 0.2rem 0.8rem;
+      white-space: nowrap;
+    }
+    .exp-points { list-style: none; }
+    .exp-points li {
+      font-size: 0.88rem; color: var(--muted);
+      padding: 0.25rem 0; display: flex; gap: 0.6rem;
+    }
+    .exp-points li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem; margin-top: 2.5rem;
+    }
+    .skill-category {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+    }
+    .skill-category h3 {
+      font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700;
+      color: var(--accent); margin-bottom: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: 0.88rem; color: var(--muted);
+      padding: 0.22rem 0; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-list li::before {
+      content: ''; display: inline-block;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.4rem; margin-top: 2.5rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-emoji { font-size: 1.7rem; margin-bottom: 0.75rem; }
+    .project-card h3 {
+      font-family: 'Syne', sans-serif; font-size: 0.98rem;
+      font-weight: 700; margin-bottom: 0.45rem;
+    }
+    .project-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      background: rgba(247,194,106,0.1); color: var(--accent);
+      border: 1px solid rgba(247,194,106,0.2);
+      border-radius: 100px; font-size: 0.7rem; font-weight: 500;
+      padding: 0.18rem 0.65rem;
+    }
+
+    /* ── ACHIEVEMENTS ── */
+    .ach-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem; margin-top: 2.5rem;
+    }
+    .ach-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem 1.25rem;
+      display: flex; align-items: center; gap: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    .ach-card:hover { border-color: var(--accent); }
+    .ach-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .ach-name { font-size: 0.85rem; font-weight: 500; line-height: 1.4; }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 3rem;
+      text-align: center; margin-top: 2.5rem;
+    }
+    .contact-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 2rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-links a {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.65rem 1.25rem;
+      color: var(--text); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; font-size: 0.8rem; }
+      section { padding: 3.5rem 1.5rem; }
+      #home { padding: 7rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 2rem 1.5rem; }
+      .exp-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">Dhanush Kumar S M</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <span class="hero-tag">⚡ Open to Internships & Opportunities</span>
+  <h1>Hi, I'm <span>Dhanush Kumar S M</span> —<br/>EEE Engineering Student</h1>
+  <p class="hero-sub">
+    Electrical & Electronics Engineering student with hands-on internship experience at
+    Southern Railway, TNEB, and industry firms. Passionate about power systems,
+    industrial automation, and smart energy solutions.
+  </p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="#projects">View My Projects</a>
+    <a class="btn btn-outline" href="#contact">Get In Touch</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I am</p>
+  <h2>About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>B.E. Electrical & Electronics Engineering student</strong> at Eawari Engineering College,
+        passionate about power systems, industrial automation, and smart energy solutions.
+      </p>
+      <p>
+        I've completed internships at <strong>Selva Engineering Enterprises</strong>, <strong>Southern Railway Electrical Division</strong>,
+        and <strong>NCTPS Stage-2 (TNEB) TNPGCL</strong> — gaining real-world exposure to
+        industrial electrical systems, high-voltage operations, and thermal power plants.
+      </p>
+      <p>
+        I also actively participate in hackathons, tech clubs, and competitions. I'm currently seeking
+        <strong>internship opportunities</strong> to further apply my skills in real engineering environments.
+      </p>
+    </div>
+    <div class="about-facts">
+      <div class="fact-card">
+        <div class="fact-label">Degree</div>
+        <div class="fact-value">B.E. Electrical &amp; Electronics Engineering</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">College</div>
+        <div class="fact-value">Eawari Engineering College</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Batch</div>
+        <div class="fact-value">2023 – Present</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Languages</div>
+        <div class="fact-value">English, Tamil, Hindi</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Certifications</div>
+        <div class="fact-value">Arduino · Altium Designer · Cisco CCNA · IoT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Where I've worked</p>
+  <h2>Internship Experience</h2>
+  <p class="section-desc">3 industry internships across electrical design, railway systems, and thermal power.</p>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <span class="exp-company">Selva Engineering Enterprises</span>
+        <span class="exp-date">Dec 2024</span>
+      </div>
+      <ul class="exp-points">
+        <li>Designed detailed electrical schematics and industrial panel layouts using AutoCAD Electrical.</li>
+        <li>Collaborated with senior engineers to optimize circuit designs and improve system efficiency.</li>
+        <li>Translated conceptual blueprints into functional technical drawings following industry standards.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <span class="exp-company">Carriage &amp; Wagon — Southern Railway Electrical Division</span>
+        <span class="exp-date">Jun 2025</span>
+      </div>
+      <ul class="exp-points">
+        <li>Gained hands-on exposure to large-scale electrical infrastructure and power distribution in railway networks.</li>
+        <li>Observed and documented standard operating procedures (SOPs) for railway safety and reliability.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <span class="exp-company">NCTPS Stage-2 (TNEB) — TNPGCL Thermal Power Plant</span>
+        <span class="exp-date">Dec 2025</span>
+      </div>
+      <ul class="exp-points">
+        <li>Analyzed 600MW thermal unit operations, focusing on Boiler-Turbine-Generator (BTG) synchronization.</li>
+        <li>Studied electrical control logic for Coal Handling Plants (CHP) and heavy industrial machinery.</li>
+        <li>Gained insight into high-voltage switchyard operations, circuit breakers, and protective relaying.</li>
+        <li>Observed real-time load management and plant efficiency monitoring in the Central Control Room (CCR).</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I know</p>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <h3>Software</h3>
+      <ul class="skill-list">
+        <li>AutoCAD Electrical</li>
+        <li>Altium Designer</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <h3>Programming</h3>
+      <ul class="skill-list">
+        <li>C Language</li>
+        <li>Arduino</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <h3>Core Areas</h3>
+      <ul class="skill-list">
+        <li>Power Systems</li>
+        <li>Protection &amp; Switchgear</li>
+        <li>Industrial Automation</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <h3>Tools</h3>
+      <ul class="skill-list">
+        <li>PCB Design</li>
+        <li>Circuit Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <h3>Soft Skills</h3>
+      <ul class="skill-list">
+        <li>Project Management</li>
+        <li>Event Management</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <h3>Certifications</h3>
+      <ul class="skill-list">
+        <li>Cisco CCNA</li>
+        <li>IoT</li>
+        <li>Arduino</li>
+        <li>Altium Designer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">What I've built</p>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-emoji">🌱</div>
+      <h3>Smart Irrigation Monitoring &amp; Control</h3>
+      <p>Arduino-based soil moisture sensing system for automatic water pump control.</p>
+      <div class="tag-list">
+        <span class="tag">Arduino</span><span class="tag">Sensors</span><span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">🗑️</div>
+      <h3>Intelligent Waste Level Monitoring</h3>
+      <p>Ultrasonic sensor-based smart bin monitoring and alert system.</p>
+      <div class="tag-list">
+        <span class="tag">Arduino</span><span class="tag">Ultrasonic Sensor</span><span class="tag">IoT</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">🚗</div>
+      <h3>RFID-Based Toll Collection System</h3>
+      <p>Automatic vehicle identification and toll gate control using RFID technology.</p>
+      <div class="tag-list">
+        <span class="tag">RFID</span><span class="tag">Arduino</span><span class="tag">Embedded</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">📋</div>
+      <h3>RFID Digital Attendance System</h3>
+      <p>Secure attendance tracking system using RFID authentication.</p>
+      <div class="tag-list">
+        <span class="tag">RFID</span><span class="tag">C</span><span class="tag">Embedded Systems</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">🌧️</div>
+      <h3>Rain Detection &amp; Cloth Protection</h3>
+      <p>Rain sensor-based automated motorized cloth protection mechanism.</p>
+      <div class="tag-list">
+        <span class="tag">Arduino</span><span class="tag">Rain Sensor</span><span class="tag">Motor Control</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">☀️</div>
+      <h3>Rooftop Solar PV System Design</h3>
+      <p>Load-based solar array sizing and inverter selection for energy optimization.</p>
+      <div class="tag-list">
+        <span class="tag">Power Systems</span><span class="tag">Solar</span><span class="tag">AutoCAD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-emoji">🏠</div>
+      <h3>Smart Home Automation System</h3>
+      <p>Arduino-based automated control system for lighting and electrical appliances.</p>
+      <div class="tag-list">
+        <span class="tag">Arduino</span><span class="tag">Automation</span><span class="tag">IoT</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">Recognition</p>
+  <h2>Achievements &amp; Activities</h2>
+  <div class="ach-grid">
+    <div class="ach-card"><span class="ach-icon">🏆</span><span class="ach-name">Adobe India Hackathon 2025</span></div>
+    <div class="ach-card"><span class="ach-icon">🎓</span><span class="ach-name">IIT Madras Shaastra Techathon 2024</span></div>
+    <div class="ach-card"><span class="ach-icon">💡</span><span class="ach-name">Hack-4-Mini 2.0</span></div>
+    <div class="ach-card"><span class="ach-icon">⚡</span><span class="ach-name">HP Power Lab</span></div>
+    <div class="ach-card"><span class="ach-icon">🧠</span><span class="ach-name">Tata Crucible Campus Quiz</span></div>
+    <div class="ach-card"><span class="ach-icon">🛒</span><span class="ach-name">Flipkart Grid 6.0</span></div>
+    <div class="ach-card"><span class="ach-icon">🌱</span><span class="ach-name">Nimirthu Nil TN</span></div>
+    <div class="ach-card"><span class="ach-icon">🔋</span><span class="ach-name">Energy Club — Digital Advisor</span></div>
+    <div class="ach-card"><span class="ach-icon">✏️</span><span class="ach-name">FOSS Club — Executive Editor</span></div>
+    <div class="ach-card"><span class="ach-icon">🤝</span><span class="ach-name">Rotaract Club — Student Volunteer</span></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Say hello</p>
+  <h2>Contact</h2>
+  <div class="contact-card">
+    <h3>Let's connect! ⚡</h3>
+    <p>I'm open to internships, collaborations, and new opportunities in power systems and industrial automation. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:dhanushkumarsmxa@gmail.com">✉️ dhanushkumarsmxa@gmail.com</a>
+      <a href="https://www.linkedin.com/in/dhanush-kumar-sm-594228297/" target="_blank">💼 LinkedIn</a>
+      <a href="tel:8072729844">📞 8072729844</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with HTML &amp; CSS · Dhanush Kumar S M · 2025</p>
+</footer>
+
+</body>
+</html>
